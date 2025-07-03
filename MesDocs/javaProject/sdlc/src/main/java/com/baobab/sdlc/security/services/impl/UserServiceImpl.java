@@ -14,6 +14,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements IUserService {
@@ -47,5 +49,10 @@ public class UserServiceImpl implements IUserService {
         }
         return null;
 
+    }
+
+    @Override
+    public List<AppUser> findAll() {
+        return userRepository.findAll();
     }
 }
