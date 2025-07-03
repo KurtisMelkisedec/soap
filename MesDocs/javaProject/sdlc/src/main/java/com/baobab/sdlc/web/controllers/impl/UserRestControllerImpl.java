@@ -14,6 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -36,8 +37,10 @@ public class UserRestControllerImpl implements IUserRestController {
 
     @Override
     public ResponseEntity<?> findAll() {
-        Map<Object,Object>response=RestResponseDto.response(service.findAll(),HttpStatus.OK);
-        return new ResponseEntity<>("kurtis", HttpStatus.OK);
+        List<AppUser>appUsers=service.findAll();
+        System.out.println("la size"+appUsers.size());
+        Map<Object,Object>response=RestResponseDto.response(appUsers,HttpStatus.OK);
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     @Override

@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -24,5 +25,15 @@ public class ReportServiceImpl implements IReportService {
         report1.setDescription(report.getDescription());
         report1.setTitle(report.getTitle());
         return null;
+    }
+
+    @Override
+    public List<Report> findAll() {
+        return reportRepository.findAll();
+    }
+
+    @Override
+    public List<Report> findMyReport(Long idUser) {
+        return reportRepository.findAllByResident_Id(idUser);
     }
 }

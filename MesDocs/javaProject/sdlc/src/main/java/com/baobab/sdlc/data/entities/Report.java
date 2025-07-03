@@ -1,6 +1,7 @@
 package com.baobab.sdlc.data.entities;
 
 import com.baobab.sdlc.data.enums.TypeReportEnume;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -25,6 +26,7 @@ public class Report {
     @Lob
     private byte[] media;
 
+    @JsonIgnore
     @ManyToOne
     private Resident resident;
 }

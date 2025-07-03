@@ -1,5 +1,6 @@
 package com.baobab.sdlc.data.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -19,9 +20,11 @@ public class Locality {
 
     private String name;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "locality")
     private List<Resident> residents=new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "locality")
     private List<Elected> electeds=new ArrayList<>();
 

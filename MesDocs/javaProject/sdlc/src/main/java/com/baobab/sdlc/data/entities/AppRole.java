@@ -1,5 +1,6 @@
 package com.baobab.sdlc.data.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -17,6 +18,7 @@ public class AppRole {
 
     private String roleName;
 
+    @JsonIgnore
     @ManyToMany(mappedBy = "roles")
     private List<AppUser> users=new ArrayList<>();
 }
